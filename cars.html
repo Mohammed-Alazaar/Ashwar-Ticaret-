@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>سيارات للإيجار — أشوار تجارت</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-dim: #8a6e2f;
+      --black: #0A0A0A;
+      --black-2: #111111;
+      --black-3: #1A1A1A;
+      --black-4: #222222;
+      --white: #F5F0E8;
+      --gray: #888888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      transition: padding 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-text span:first-child {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .nav-logo-text span:last-child {
+      font-size: 10px;
+      color: var(--gray);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.8;
+      transition: color 0.2s, opacity 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      right: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); opacity: 1; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      color: var(--black) !important;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      opacity: 1 !important;
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.35);
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 140px 60px 60px;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 70%),
+        var(--black-2);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .page-header h1 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .page-header h1 .gold { color: var(--gold); }
+
+    .page-header p {
+      font-size: 16px;
+      color: var(--gray);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 20px auto 0;
+    }
+
+    /* ── CARS GRID ── */
+    .cars-section {
+      padding: 60px 60px 100px;
+      background: var(--black);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .car-card {
+      background: var(--black-3);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+
+    .car-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+      border-color: rgba(201,168,76,0.35);
+    }
+
+    .car-image {
+      height: 190px;
+      background: linear-gradient(135deg, var(--black-4), var(--black-3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .car-image::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to top, var(--black-3), transparent);
+    }
+
+    .car-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      color: var(--black);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    .car-badge.unavailable {
+      background: rgba(255,255,255,0.1);
+      color: var(--gray);
+    }
+
+    .car-info {
+      padding: 24px;
+    }
+
+    .car-name {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .car-year {
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .car-features {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .car-feat {
+      font-size: 12px;
+      color: var(--gray);
+      background: rgba(255,255,255,0.04);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .car-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .car-price {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .car-price span:first-child {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .car-price span:last-child {
+      font-size: 11px;
+      color: var(--gray);
+      margin-right: 4px;
+    }
+
+    .car-btn {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .car-btn:hover {
+      background: rgba(201,168,76,0.2);
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--black-2);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 72px 60px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-banner h2 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cta-banner h2 .gold { color: var(--gold); }
+
+    .cta-banner p {
+      font-size: 15px;
+      color: var(--gray);
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      color: var(--black);
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(201,168,76,0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: border-color 0.2s, color 0.2s;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 48px 60px 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 14px;
+      max-width: 280px;
+      line-height: 1.8;
+    }
+
+    .footer-links h5 {
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links ul a {
+      font-size: 14px;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links ul a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 13px;
+      color: var(--gray);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-bottom span { color: var(--gold); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 32px;
+      left: 32px;
+      z-index: 999;
+      background: #25D366;
+      color: white;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover { transform: scale(1.1); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+
+      .page-header { padding: 100px 24px 48px; }
+      .cars-section { padding: 40px 24px 60px; }
+      .cars-grid { grid-template-columns: 1fr; }
+      .cta-banner { padding: 48px 24px; }
+
+      footer { padding: 40px 24px 24px; }
+      .footer-top { flex-direction: column; }
+
+      .whatsapp-float { bottom: 20px; left: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/905350269111" class="whatsapp-float" target="_blank" title="تواصل عبر واتساب">💬</a>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="home-page.html" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="44" height="44" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="150" height="150" fill="#151515"/>
+        <path d="M110.512 94.5H85.5078L86.012 15.5L75.5078 5C75.5078 5 39.5063 38 18.0078 59.5C14.3522 63.1559 12.8708 71.2151 13.0088 76C13.1743 81.7404 14.2588 84.7241 17.512 89C26.6418 101 44.512 116 44.512 116V75.5773L18.4995 75.6351L40.0078 55.8649L65.5078 56V136.5L75.512 145L124.012 99C132.179 91.5 138.724 84.8903 137.508 73.5C136.673 65.674 134.008 61.5 128.512 56C120.117 47.5983 106.512 35 106.512 35V75H131.508L110.512 94.5Z" fill="#D2B269"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <span>ASHWAR TİCARET</span>
+      <span>İTHALAT · İHRACAT · GAYRİMENKUL</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="home-page.html#services">خدماتنا</a></li>
+    <li><a href="home-page.html#cars">تأجير السيارات</a></li>
+    <li><a href="home-page.html#trading">التجارة</a></li>
+    <li><a href="home-page.html#branches">فروعنا</a></li>
+    <li><a href="home-page.html#contact" class="nav-cta">تواصل معنا</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="breadcrumb">
+    <a href="home-page.html">الرئيسية</a>
+    <span>←</span>
+    <span>سيارات للإيجار</span>
+  </div>
+  <h1>أسطولنا من <span class="gold">السيارات</span></h1>
+  <p>تشكيلة متنوعة من السيارات الحديثة بأسعار تنافسية — يومياً أو أسبوعياً أو شهرياً.</p>
+  <div class="section-line"></div>
+</div>
+
+<!-- CARS GRID -->
+<section class="cars-section">
+  <div class="cars-grid">
+
+    <div class="car-card reveal">
+      <div class="car-image">
+        🚙
+        <div class="car-badge">متاح</div>
+      </div>
+      <div class="car-info">
+        <div class="car-name">Peugeot 3008 GT</div>
+        <div class="car-year">موديل 2023 — SUV فاخر</div>
+        <div class="car-features">
+          <span class="car-feat">أتوماتيك</span>
+          <span class="car-feat">5 مقاعد</span>
+          <span class="car-feat">بانوراما</span>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">
+            <span>تواصل</span>
+            <span>للسعر</span>
+          </div>
+          <button class="car-btn" onclick="window.open('https://wa.me/905350269111','_blank')">احجز الآن</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card reveal">
+      <div class="car-image">
+        🚗
+        <div class="car-badge">متاح</div>
+      </div>
+      <div class="car-info">
+        <div class="car-name">Renault Clio</div>
+        <div class="car-year">موديل 2023 — اقتصادي</div>
+        <div class="car-features">
+          <span class="car-feat">أتوماتيك</span>
+          <span class="car-feat">5 مقاعد</span>
+          <span class="car-feat">توفير وقود</span>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">
+            <span>تواصل</span>
+            <span>للسعر</span>
+          </div>
+          <button class="car-btn" onclick="window.open('https://wa.me/905350269111','_blank')">احجز الآن</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card reveal">
+      <div class="car-image">
+        🔴
+        <div class="car-badge">متاح</div>
+      </div>
+      <div class="car-info">
+        <div class="car-name">Opel Corsa</div>
+        <div class="car-year">موديل 2023 — رياضي</div>
+        <div class="car-features">
+          <span class="car-feat">أتوماتيك</span>
+          <span class="car-feat">5 مقاعد</span>
+          <span class="car-feat">رياضي</span>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">
+            <span>تواصل</span>
+            <span>للسعر</span>
+          </div>
+          <button class="car-btn" onclick="window.open('https://wa.me/905350269111','_blank')">احجز الآن</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>لم تجد <span class="gold">ما تبحث عنه؟</span></h2>
+  <p>لدينا المزيد من السيارات المتاحة — تواصل معنا مباشرة وسنجد لك الخيار المناسب.</p>
+  <div class="cta-actions">
+    <a href="https://wa.me/905350269111" target="_blank" class="btn-primary">💬 تواصل عبر واتساب</a>
+    <a href="home-page.html#contact" class="btn-secondary">أرسل رسالة ←</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="home-page.html" class="nav-logo" style="text-decoration:none">
+        <div class="nav-logo-icon">
+          <svg width="44" height="44" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="150" height="150" fill="#151515"/>
+            <path d="M110.512 94.5H85.5078L86.012 15.5L75.5078 5C75.5078 5 39.5063 38 18.0078 59.5C14.3522 63.1559 12.8708 71.2151 13.0088 76C13.1743 81.7404 14.2588 84.7241 17.512 89C26.6418 101 44.512 116 44.512 116V75.5773L18.4995 75.6351L40.0078 55.8649L65.5078 56V136.5L75.512 145L124.012 99C132.179 91.5 138.724 84.8903 137.508 73.5C136.673 65.674 134.008 61.5 128.512 56C120.117 47.5983 106.512 35 106.512 35V75H131.508L110.512 94.5Z" fill="#D2B269"/>
+          </svg>
+        </div>
+        <div class="nav-logo-text">
+          <span>ASHWAR TİCARET</span>
+          <span>İTHALAT · İHRACAT · GAYRİMENKUL</span>
+        </div>
+      </a>
+      <p>شركة تجارية متكاملة في إسطنبول. تأجير السيارات، الاستيراد والتصدير، والعقارات.</p>
+    </div>
+    <div class="footer-links">
+      <h5>روابط سريعة</h5>
+      <ul>
+        <li><a href="home-page.html#services">خدماتنا</a></li>
+        <li><a href="cars.html">تأجير السيارات</a></li>
+        <li><a href="home-page.html#trading">التجارة بالجملة</a></li>
+        <li><a href="home-page.html#branches">فروعنا</a></li>
+        <li><a href="home-page.html#contact">اتصل بنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>تواصل</h5>
+      <ul>
+        <li><a href="https://wa.me/905350269111">واتساب</a></li>
+        <li><a href="https://instagram.com/ashwarticaret">إنستغرام</a></li>
+        <li><a href="https://facebook.com/ashwarticaret">فيسبوك</a></li>
+        <li><a href="mailto:alShebamiGroup@gmail.com">البريد الإلكتروني</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Ashwar Ticaret Ltd. — جميع الحقوق محفوظة</span>
+    <span>صُنع بـ ❤️ في <span>إسطنبول 🇹🇷</span></span>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.padding = '10px 60px';
+    } else {
+      nav.style.padding = '18px 60px';
+    }
+  });
+</script>
+
+</body>
+</html>
